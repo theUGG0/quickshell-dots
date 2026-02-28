@@ -1,7 +1,7 @@
 import Quickshell
 import QtQuick
 import QtQuick.Controls
-import "../services"
+import "../services" as Services
 import "../widgets"
 import ".."
 
@@ -26,15 +26,15 @@ Item {
         }
 
         contentItem: Text {
-            text: Network.connected ? Network.signalStrength ? getSignalStrengthIcon() : "" : "󰤭"
+            text: Services.networkService.wifiEnabled ? getSignalStrengthIcon() : ""
             color: Theme.buttonText
             font.family: "JetBrainsMono Nerd Font Propo"
             font.pixelSize: 10
             anchors.centerIn: parent
-
         }
 
     onClicked: {
+
         if (!menu) return;
         
         if (menu.visible && menu.activeScreen !== screen) {
@@ -46,11 +46,15 @@ Item {
         }
     }
 
+
     }
     function getSignalStrengthIcon() {
-        if (Network.signalStrength >= 75) return "󰤨"
-        if (Network.signalStrength >= 50) return "󰤥"
-        if (Network.signalStrength >= 25) return "󰤢"
+        if (Services.networkService.active.strength >= 75) {
+            console.log("MJAUUUUUUUUUUUUU")
+            return "󰤨"
+        } 
+        if (Services.networkService.active.strength >= 50) return "󰤥"
+        if (Services.networkService.active.strength >= 25) return "󰤢"
         return "󰤟"
     }
 

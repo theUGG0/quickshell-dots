@@ -2,12 +2,13 @@ import Quickshell
 import Quickshell.Hyprland
 import QtQuick
 import "./widgets" as Widgets
-import "./services"
+import "./services" as Services
 
 ShellRoot {
     id: shellRoot
 
     property alias menu: mainMenu
+    property var networkService: Services.NetworkService
 
     Widgets.Bar {
         id: mainBar
@@ -16,4 +17,6 @@ ShellRoot {
     Widgets.Menu {
         id: mainMenu
     }
+
+    
 }

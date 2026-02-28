@@ -11,6 +11,8 @@ Variants {
     id: root
     property var menu
 
+    property var networkService: shellRoot.networkService
+
     model: Quickshell.screens;
     
     delegate: Scope {
@@ -62,13 +64,13 @@ Variants {
                         id: batteryBlock
                     }
 
-                    /*
+                    
                     Blocks.NetworkIndicatorBlock {
                         id: networkIndicatorBlock
                         menu: root.menu
                         screen: modelData
                     }
-
+                    /*
                     Blocks.AudioBlock {
                         id: audioBlock
                     }
@@ -93,7 +95,7 @@ Variants {
                             verticalAlignment: Text.AlignVCenter
                             rightPadding: 1.5
                         }
-
+2
                         onClicked: {
                             if (!root.menu) return;
                             
